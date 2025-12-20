@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.CluesMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.demo.domain.Clues">
+            <id property="clue_id" column="clue_id" />
+            <result property="script_id" column="script_id" />
+            <result property="related_role_id" column="related_role_id" />
+            <result property="clue_content" column="clue_content" />
+            <result property="unlock_condition" column="unlock_condition" />
+            <result property="appear_round" column="appear_round" />
+            <result property="is_unlocked" column="is_unlocked" />
+            <result property="game_session_id" column="game_session_id" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        clue_id,script_id,related_role_id,clue_content,unlock_condition,appear_round,
+        is_unlocked,game_session_id
+    </sql>
+</mapper>
