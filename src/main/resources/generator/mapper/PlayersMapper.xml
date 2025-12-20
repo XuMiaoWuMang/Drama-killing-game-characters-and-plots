@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.PlayersMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.demo.domain.Players">
+            <id property="player_id" column="player_id" />
+            <result property="nickname" column="nickname" />
+            <result property="gender" column="gender" />
+            <result property="password" column="password" />
+            <result property="register_time" column="register_time" />
+            <result property="game_count" column="game_count" />
+            <result property="total_score" column="total_score" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        player_id,nickname,gender,password,register_time,game_count,
+        total_score
+    </sql>
+</mapper>

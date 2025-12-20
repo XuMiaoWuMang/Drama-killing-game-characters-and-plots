@@ -1,0 +1,34 @@
+# Maven构建目标目录
+target/
+
+# IDE相关文件
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# 日志文件
+logs/
+*.log
+
+# 临时文件
+*.tmp
+*.temp
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# Git相关
+.git/
+.gitignore
+
+# Docker相关
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# 测试相关
+test/
