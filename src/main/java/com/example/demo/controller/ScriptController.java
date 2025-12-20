@@ -1,0 +1,122 @@
+package com.example.demo.controller;
+
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.example.demo.common.BaseResponse;
+import com.example.demo.common.DeleteRequest;
+import com.example.demo.common.PageRequest;
+import com.example.demo.common.ResultUtils;
+import com.example.demo.domain.Scripts;
+import com.example.demo.execption.ThrowUtils;
+import com.example.demo.service.ScriptsService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
+
+/**
+ * 剧本控制器
+ */
+@RestController
+@RequestMapping("/script")
+@Api(tags = "剧本管理")
+public class ScriptController {
+
+    @Resource
+    private ScriptsService scriptService;
+
+    /**
+     * 创建剧本
+     *
+     * @param scripts 剧本信息
+     * @return 创建结果
+     */
+    @PostMapping("/add")
+    @ApiOperation(value = "创建剧本", notes = "添加新的剧本信息")
+    public BaseResponse<Long> addScript(@RequestBody Scripts scripts) {
+        ThrowUtils.throwIf(scripts == null, com.example.demo.execption.ErrorCode.PARAMS_ERROR);
+        boolean result = scriptService.save(scripts);
+        ThrowUtils.throwIf(!result, com.example.demo.execption.ErrorCode.OPERATION_ERROR);
+        return ResultUtils.success(scripts.getScript_id());
+    }
+
+    /**
+     * 删除剧本
+     *
+     * @param deleteRequest 删除请求
+     * @return 删除结果
+     */
+    @PostMapping("/delete")
+    @ApiOperation(value = "删除剧本", notes = "根据ID删除指定剧本")
+    public BaseResponse<Boolean> deleteScript(@RequestBody DeleteRequest deleteRequest) {
+        ThrowUtils.throwIf(deleteRequest == null || deleteRequest.getId() <= 0,
+                com.example.demo.execption.ErrorCode.PARAMS_ERROR);
+        boolean result = scriptService.removeById(deleteRequest.getId());
+        return ResultUtils.success(result);
+    }
+
+    /**
+     * 更新剧本
+     *
+     * @param scripts 剧本信息
+     * @return 更新结果
+     */
+    @PostMapping("/update")
+    @ApiOperation(value = "更新剧本", notes = "更新剧本详细信息")
+    public BaseResponse<Boolean> updateScript(@RequestBody Scripts scripts) {
+        ThrowUtils.throwIf(scripts == null || scripts.getScript_id() == null,
+                com.example.demo.execption.ErrorCode.PARAMS_ERROR);
+        boolean result = scriptService.updateById(scripts);
+        return ResultUtils.success(result);
+    }
+
+    /**
+     * 根据ID获取剧本
+     *
+     * @param id 剧本ID
+     * @return 剧本信息
+     */
+    @GetMapping("/get")
+    @ApiOperation(value = "获取剧本详情", notes = "根据ID获取剧本详细信息")
+    public BaseResponse<Scripts> getScriptById(Long id) {
+        ThrowUtils.throwIf(id == null || id <= 0, com.example.demo.execption.ErrorCode.PARAMS_ERROR);
+        Scripts scripts = scriptService.getById(id);
+        return ResultUtils.success(scripts);
+    }
+
+    /**
+     * 分页获取剧本列表
+     *
+     * @param pageRequest 分页参数
+     * @return 剧本分页列表
+     */
+    @PostMapping("/list/page")
+    @ApiOperation(value = "分页获取剧本列表", notes = "分页查询所有剧本信息")
+    public BaseResponse<Page<Scripts>> getScriptListByPage(@RequestBody PageRequest pageRequest) {
+        ThrowUtils.throwIf(pageRequest == null, com.example.demo.execption.ErrorCode.PARAMS_ERROR);
+
+        Page<Scripts> page = new Page<>(pageRequest.getCurrent(), pageRequest.getPageSize());
+        QueryWrapper<Scripts> queryWrapper = new QueryWrapper<>();
+        // 可添加其他查询条件
+
+        Page<Scripts> scriptPage = scriptService.getScriptPage(page, queryWrapper);
+        return ResultUtils.success(scriptPage);
+    }
+
+    /**
+     * 获取剧本评分排行榜
+     *
+     * @param pageRequest 分页参数
+     * @return 剧本评分排行榜
+     */
+    @PostMapping("/rating/rank")
+    @ApiOperation(value = "剧本评分排行榜", notes = "获取按评分排序的剧本排行榜")
+    public BaseResponse<Page<Scripts>> getRatingRank(@RequestBody PageRequest pageRequest) {
+        ThrowUtils.throwIf(pageRequest == null, com.example.demo.execption.ErrorCode.PARAMS_ERROR);
+
+        Page<Scripts> page = new Page<>(pageRequest.getCurrent(), pageRequest.getPageSize());
+        Page<Scripts> scriptPage = scriptService.getRatingRank(page);
+        return ResultUtils.success(scriptPage);
+    }
+}

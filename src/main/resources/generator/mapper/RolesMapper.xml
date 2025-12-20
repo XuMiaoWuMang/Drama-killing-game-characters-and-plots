@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.RolesMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.demo.domain.Roles">
+            <id property="role_id" column="role_id" />
+            <result property="script_id" column="script_id" />
+            <result property="role_name" column="role_name" />
+            <result property="gender" column="gender" />
+            <result property="age" column="age" />
+            <result property="background_story" column="background_story" />
+            <result property="is_murderer" column="is_murderer" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        role_id,script_id,role_name,gender,age,background_story,
+        is_murderer
+    </sql>
+</mapper>

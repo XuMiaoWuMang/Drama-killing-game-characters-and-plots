@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.StoryBranchesMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.demo.domain.StoryBranches">
+            <id property="branch_id" column="branch_id" />
+            <result property="script_id" column="script_id" />
+            <result property="trigger_condition" column="trigger_condition" />
+            <result property="branch_description" column="branch_description" />
+            <result property="next_branch_id" column="next_branch_id" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        branch_id,script_id,trigger_condition,branch_description,next_branch_id
+    </sql>
+</mapper>
