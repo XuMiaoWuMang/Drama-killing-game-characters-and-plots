@@ -1,0 +1,47 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: murder-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: murder_mystery
+      MYSQL_USER: murder_user
+      MYSQL_PASSWORD: murder_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./murder.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p123456"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks:
+      - murder-network
+
+  app:
+    build: .
+    container_name: murder-app
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/murder_mystery?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 123456
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - murder-network
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  murder-network:
+    driver: bridge
