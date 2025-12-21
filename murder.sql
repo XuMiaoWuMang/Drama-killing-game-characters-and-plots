@@ -1,4 +1,6 @@
 -- 创建数据库
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS murder_mystery DEFAULT CHARSET utf8mb4;
 
 USE murder_mystery;

@@ -30,8 +30,8 @@ services:
       - "8123:8123"
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/murder_mystery?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-      SPRING_DATASOURCE_USERNAME: murder_user
-      SPRING_DATASOURCE_PASSWORD: murder_pass
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 123456
     depends_on:
       mysql:
         condition: service_healthy
