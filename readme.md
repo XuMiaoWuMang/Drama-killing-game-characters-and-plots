@@ -18,7 +18,24 @@
 - `Dockerfile`：后端镜像构建
 - `docker-compose.yml`：MySQL + 后端一键启动
 
-## 运行方式一：Docker Compose（推荐）
+## 运行方式一：自动化脚本start.sh（推荐）
+
+在项目根目录执行：
+
+```bash
+bash start.sh
+```
+
+访问：
+- 服务地址：`http://localhost:8123/api`
+- Knife4j 文档：`http://localhost:8123/api/doc.html`
+
+停止:
+```bash
+docker compose down
+```
+
+## 运行方式二：Docker Compose
 
 在项目根目录执行：
 
@@ -44,13 +61,13 @@ docker compose down -v
 
 - MySQL：`localhost:3306`
 - 数据库：`murder_mystery`
-- 用户：`murder_user`
-- 密码：`murder_pass`
+- 用户：`root`
+- 密码：`123456`
 - Root 密码：`123456`
 
 > `murder.sql` 会在 MySQL 容器首次初始化时自动导入。
 
-## 运行方式二：本地运行（不使用 Docker）
+## 运行方式三：本地运行（不使用 Docker）
 
 ### 1）准备数据库
 
