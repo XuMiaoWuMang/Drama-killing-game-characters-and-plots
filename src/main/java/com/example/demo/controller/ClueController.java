@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import java.util.List;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.demo.common.BaseResponse;
@@ -116,6 +117,14 @@ public class ClueController {
         // 可添加其他查询条件
 
         Page<Clues> cluePage = clueService.getCluePage(page, queryWrapper);
+        
+        // 手动计算total和pages，如果MyBatis-Plus的自动分页不起作用
+        List<Clues> allClues = clueService.list(queryWrapper);
+        if (allClues != null && !allClues.isEmpty()) {
+            cluePage.setTotal(allClues.size());
+            cluePage.setPages((long) Math.ceil((double) allClues.size() / pageRequest.getPageSize()));
+        }
+        
         return ResultUtils.success(cluePage);
     }
 }
