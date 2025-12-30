@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import java.util.List;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.demo.common.BaseResponse;
@@ -101,6 +102,12 @@ public class PlayerController {
         // 可添加其他查询条件
 
         Page<Players> playerPage = playerService.getPlayerPage(page, queryWrapper);
+        // 手动计算total和pages
+        List<Players> allPlayers = playerService.list(queryWrapper);
+        if (allPlayers != null && !allPlayers.isEmpty()) {
+            playerPage.setTotal(allPlayers.size());
+            playerPage.setPages((long) Math.ceil((double) allPlayers.size() / pageRequest.getPageSize()));
+        }
         return ResultUtils.success(playerPage);
     }
 }

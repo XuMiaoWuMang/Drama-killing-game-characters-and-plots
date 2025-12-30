@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import java.util.List;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.demo.common.BaseResponse;
@@ -101,6 +102,12 @@ public class RoleController {
         // 可添加其他查询条件
 
         Page<Roles> rolePage = roleService.getRolePage(page, queryWrapper);
+        // 手动计算total和pages
+        List<Roles> allRoles = roleService.list(queryWrapper);
+        if (allRoles != null && !allRoles.isEmpty()) {
+            rolePage.setTotal(allRoles.size());
+            rolePage.setPages((long) Math.ceil((double) allRoles.size() / pageRequest.getPageSize()));
+        }
         return ResultUtils.success(rolePage);
     }
 }

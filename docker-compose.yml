@@ -22,9 +22,11 @@ services:
     networks:
       - murder-network
 
-  app:
-    build: .
-    container_name: murder-app
+  backend:
+    build:
+      context: .
+      target: backend
+    container_name: murder-backend
     restart: unless-stopped
     ports:
       - "8123:8123"
@@ -35,6 +37,19 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
+    networks:
+      - murder-network
+
+  frontend:
+    build:
+      context: .
+      target: frontend
+    container_name: murder-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
     networks:
       - murder-network
 
