@@ -12,6 +12,7 @@ import com.example.demo.execption.ErrorCode;
 import com.example.demo.service.CluesService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.util.List;
 
 @Service
 public class CluesServiceImpl extends ServiceImpl<CluesMapper, Clues> implements CluesService {
@@ -40,6 +41,7 @@ public class CluesServiceImpl extends ServiceImpl<CluesMapper, Clues> implements
 
     @Override
     public Page<Clues> getCluePage(Page<Clues> page, QueryWrapper<Clues> queryWrapper) {
+        // 使用MyBatis-Plus的page方法自动处理分页
         return this.page(page, queryWrapper);
     }
 }
