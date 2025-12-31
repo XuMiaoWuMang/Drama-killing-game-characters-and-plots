@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import java.util.List;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.demo.common.BaseResponse;
@@ -115,6 +116,12 @@ public class GameSessionController {
         // 可添加其他查询条件
 
         Page<GameSessions> gameSessionPage = gameSessionService.getGameSessionPage(page, queryWrapper);
+        // 手动计算total和pages
+        List<GameSessions> allGameSessions = gameSessionService.list(queryWrapper);
+        if (allGameSessions != null && !allGameSessions.isEmpty()) {
+            gameSessionPage.setTotal(allGameSessions.size());
+            gameSessionPage.setPages((long) Math.ceil((double) allGameSessions.size() / pageRequest.getPageSize()));
+        }
         return ResultUtils.success(gameSessionPage);
     }
 }

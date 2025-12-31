@@ -114,8 +114,9 @@ public class ClueController {
         Page<Clues> page = new Page<>(pageRequest.getCurrent(), pageRequest.getPageSize());
         QueryWrapper<Clues> queryWrapper = new QueryWrapper<>();
         // 可添加其他查询条件
-
+        
         Page<Clues> cluePage = clueService.getCluePage(page, queryWrapper);
+        
         return ResultUtils.success(cluePage);
     }
 }
