@@ -11,6 +11,11 @@ spring:
     url: jdbc:mysql://localhost:3306/murder_mystery
     username: root
     password: 123456
+  # Jackson配置
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: NON_NULL
+
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: false
