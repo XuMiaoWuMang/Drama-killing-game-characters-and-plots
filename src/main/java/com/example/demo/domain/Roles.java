@@ -47,5 +47,5 @@ public class Roles {
     /**
      * 
      */
-    private Integer is_murderer;
+    private Boolean is_murderer;
 }
