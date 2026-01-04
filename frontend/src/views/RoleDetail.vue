@@ -130,13 +130,14 @@ export default {
         this.roleForm.is_murderer = this.roleForm.roleType === '凶手' ? 1 : 0
         
         const formData = {
-          role_id: this.roleForm.id,
-          role_name: this.roleForm.name,
+          role_id: this.roleForm.role_id,
+          role_name: this.roleForm.role_name,
           gender: this.roleForm.gender,
           age: this.roleForm.age,
           script_id: this.roleForm.script_id,
           is_murderer: this.roleForm.is_murderer
         }
+        console.log('表单提交数据:', formData);
         
         let response
         if (this.isEdit) {
