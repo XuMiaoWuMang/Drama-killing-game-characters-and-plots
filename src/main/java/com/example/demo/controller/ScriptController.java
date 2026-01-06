@@ -14,6 +14,11 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.demo.service.CluesService;
+import com.example.demo.service.GameSessionsService;
+import com.example.demo.service.PlayerSessionsService;
+import com.example.demo.service.RolesService;
+
 import javax.annotation.Resource;
 
 /**
@@ -26,6 +31,24 @@ public class ScriptController {
 
     @Resource
     private ScriptsService scriptService;
+
+    @Resource
+    private RolesService roleService;
+
+    @Resource
+    private GameSessionsService gameSessionsService;
+
+    @Resource
+    private CluesService cluesService;
+
+    @Resource
+    private PlayerSessionsService playerSessionsService;
+
+
+
+    
+
+
 
     /**
      * 创建剧本
@@ -49,11 +72,49 @@ public class ScriptController {
      * @return 删除结果
      */
     @PostMapping("/delete")
-    @ApiOperation(value = "删除剧本", notes = "根据ID删除指定剧本")
+    @ApiOperation(value = "删除剧本", notes = "根据ID删除指定剧本及关联数据")
     public BaseResponse<Boolean> deleteScript(@RequestBody DeleteRequest deleteRequest) {
         ThrowUtils.throwIf(deleteRequest == null || deleteRequest.getId() <= 0,
                 com.example.demo.execption.ErrorCode.PARAMS_ERROR);
+        
+        // 1. 先获取该剧本的所有游戏会话
+        List<com.example.demo.domain.GameSessions> gameSessions = gameSessionsService.list(
+                new QueryWrapper<com.example.demo.domain.GameSessions>().eq("script_id", deleteRequest.getId()));
+        
+        // 2. 删除相关的玩家参与记录
+        if (!gameSessions.isEmpty()) {
+            List<Long> sessionIds = gameSessions.stream()
+                    .map(com.example.demo.domain.GameSessions::getSession_id)
+                    .collect(java.util.stream.Collectors.toList());
+            
+            // 删除玩家参与记录
+            playerSessionsService.remove(
+                    new QueryWrapper<com.example.demo.domain.PlayerSessions>().in("game_session_id", sessionIds));
+        }
+        
+        // 3. 删除相关的线索（先删除与游戏会话关联的线索）
+        if (!gameSessions.isEmpty()) {
+            List<Long> sessionIds = gameSessions.stream()
+                    .map(com.example.demo.domain.GameSessions::getSession_id)
+                    .collect(java.util.stream.Collectors.toList());
+            
+            // 删除与游戏会话关联的线索
+            cluesService.remove(
+                    new QueryWrapper<com.example.demo.domain.Clues>().in("game_session_id", sessionIds));
+        }
+        
+        // 4. 删除与剧本直接关联的线索
+        cluesService.remove(new QueryWrapper<com.example.demo.domain.Clues>().eq("script_id", deleteRequest.getId()));
+        
+        // 5. 删除相关的游戏会话
+        gameSessionsService.remove(new QueryWrapper<com.example.demo.domain.GameSessions>().eq("script_id", deleteRequest.getId()));
+        
+        // 6. 删除相关的角色
+        roleService.remove(new QueryWrapper<com.example.demo.domain.Roles>().eq("script_id", deleteRequest.getId()));
+        
+        // 7. 最后删除剧本本身
         boolean result = scriptService.removeById(deleteRequest.getId());
+        
         return ResultUtils.success(result);
     }
 
