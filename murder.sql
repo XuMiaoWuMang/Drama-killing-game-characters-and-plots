@@ -91,16 +91,16 @@ CREATE TABLE clues (
                        INDEX idx_game_session (game_session_id)
 );
 
--- 剧情分支表（可选）
-CREATE TABLE story_branches (
-                                branch_id BIGINT PRIMARY KEY AUTO_INCREMENT,
-                                script_id BIGINT NOT NULL,
-                                trigger_condition VARCHAR(200),
-                                branch_description TEXT,
-                                next_branch_id BIGINT,
-                                FOREIGN KEY (script_id) REFERENCES scripts(script_id) ON DELETE CASCADE,
-                                FOREIGN KEY (next_branch_id) REFERENCES story_branches(branch_id)
-);
+-- -- 剧情分支表（可选）
+-- CREATE TABLE story_branches (
+--                                 branch_id BIGINT PRIMARY KEY AUTO_INCREMENT,
+--                                 script_id BIGINT NOT NULL,
+--                                 trigger_condition VARCHAR(200),
+--                                 branch_description TEXT,
+--                                 next_branch_id BIGINT,
+--                                 FOREIGN KEY (script_id) REFERENCES scripts(script_id) ON DELETE CASCADE,
+--                                 FOREIGN KEY (next_branch_id) REFERENCES story_branches(branch_id)
+-- );
 
 
 -- 2. 插入剧本数据（10条）
